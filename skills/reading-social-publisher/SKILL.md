@@ -20,16 +20,23 @@ This skill does not replace the existing specialist skills. It decides which lan
 ## Orchestration Sequence
 
 1. Establish the source lane.
-   - If the user only provides a title and author, treat it as `导读笔记`.
+   - If the user only provides a title and author, keep `source_mode: 导读笔记` as the evidence boundary, but still write the artifact as a `拆书研究稿`, not as a public-facing book guide.
    - If the user provides the book file, highlights, notes, or transcript, treat it as `精读笔记`.
-   - Use `$reading-strategy` to create or update the structured note.
+   - Use `$reading-strategy` to create or update the structured deconstruction draft.
 
-2. Decide the output lanes.
+2. Run the Humanizer polish pass.
+   - Use `/Users/woohuaca/.codex/skills/humanizer/SKILL.md` after the structured deconstruction draft exists and before channel-specific outputs are generated.
+   - Preserve the original draft and create a separate polished draft, usually `*-打磨版.md`.
+   - Keep source honesty, evidence boundaries, target reader, and thesis intact.
+   - Remove AI-like writing patterns: generic significance inflation, promotional language, mechanical three-part structure, vague attribution, filler phrases, over-bolded emphasis, and em/en dash style emphasis.
+   - Feed the polished deconstruction draft into WeChat and Rednote packaging.
+
+3. Decide the output lanes.
    - `WeChat longform`: use `$wechat-article-designer`.
    - `Xiaohongshu / Rednote image post`: produce a short caption plus a card set.
    - If the user wants both, keep one core angle and express it differently by channel.
 
-3. Route the visual layer through Guizang when quality matters.
+4. Route the visual layer through Guizang when quality matters.
    - Use `guizang-social-card-skill` for:
      - WeChat `21:9` main cover
      - WeChat `1:1` square cover
@@ -38,11 +45,11 @@ This skill does not replace the existing specialist skills. It decides which lan
    - Keep all generated assets local.
    - Default rule: if a longform article includes knowledge cards, assume Guizang is the primary generation path, not an optional enhancement.
 
-4. Prepare review artifacts before any publish action.
+5. Prepare review artifacts before any publish action.
    - For WeChat: produce the publish-ready markdown plus local preview.
    - For Xiaohongshu: produce the image folder, a title, a caption, and suggested hashtags.
 
-5. Publish by the safest lane.
+6. Publish by the safest lane.
    - `WeChat`: use `$wechat-publisher` and default to `draft-only`.
    - `Xiaohongshu / Rednote`: default to `draft-only` in the browser.
 
@@ -66,7 +73,8 @@ This skill does not replace the existing specialist skills. It decides which lan
 
 When this skill is used successfully, leave behind:
 
-- One structured source note
+- One structured source deconstruction draft
+- One Humanizer-polished draft when channel packaging is generated from a source draft
 - One WeChat-ready markdown article when WeChat is in scope
 - One coherent local visual package
 - One Xiaohongshu-ready title/caption package when Rednote is in scope

@@ -16,9 +16,13 @@ It is designed for a practical publishing workflow:
 
 ## What's New In v0.2.0
 
+- 2026-06-24 revision: the first source artifact is now treated as a `拆书研究稿`, not a public-facing guide note. `source_mode` still preserves evidence boundaries, but the content target is deeper book deconstruction.
+- Source drafts now use a reader-driven contract: one primary reader, one reading lens, one reader problem, one promise, and one thesis before drafting.
+- Publish-ready articles now expect a Humanizer polish pass after the deconstruction draft and before WeChat article generation. The original draft is preserved, and the polished draft is saved separately.
 - Guizang-style covers and knowledge cards are now the default visual path, not an optional afterthought.
+- Social cards should be mobile-readable first: larger Chinese body text, one main judgment per card, and color/style choices tied to the book cover or topic.
 - WeChat longform defaults now avoid repeating the article title as the first body heading.
-- WeChat formal publish has been validated in a live run when the account has a working `AppID`, `AppSecret`, permissions, and IP whitelist.
+- WeChat formal publish has been validated in a live run when the account has a working `AppID`, `AppSecret`, permissions, and IP whitelist, but daily automation should stop at draft creation by default.
 - the companion workspace flow for a daily `06:30` reading-and-publish run has been documented and exercised.
 
 ## Who This Is For
@@ -40,12 +44,16 @@ It is especially useful when the same source note needs to become both:
 This repository currently covers four linked jobs:
 
 1. `reading-strategy`
-   - turn a book into a structured note
+   - turn a book into a deconstruction research draft
    - support `导读笔记` and `精读笔记`
    - support `结构导读 / 诊断模式 / 战略模式`
+   - require reader-driven fields for stronger drafts: `target_reader`, `reading_lens`, `reader_problem`, `reading_promise`, and `one_sentence_thesis`
+   - require book-as-product deconstruction fields: `old_story`, `book_as_product_value`, `new_view_or_solution`, `validation_and_impact`, and `first_principle`
+   - create a Humanizer-polished draft before the draft is used for channel packaging
 
 2. `wechat-article-designer`
-   - turn a note into a mobile-first WeChat article
+   - turn a deconstruction draft into a mobile-first WeChat article
+   - prefer the Humanizer-polished draft when one exists
    - route higher-quality visual work through `guizang-social-card-skill`
 
 3. `wechat-publisher`
@@ -62,7 +70,8 @@ This repository currently covers four linked jobs:
 ```text
 book title / notes / highlights
 -> reading-strategy
--> structured markdown note
+-> book deconstruction research draft
+-> Humanizer-polished deconstruction draft
 -> wechat-article-designer
 -> Guizang-style covers and cards
 -> wechat-publisher
@@ -118,7 +127,8 @@ If you are only using the reading and layout parts, you can skip WeChat credenti
 
 ## Current Publish Model
 
-- `WeChat`: `draft-first`, with formal publish supported after credentials and account conditions are validated
+- `WeChat`: `draft-first`; a successful draft with `media_id` is the default automated success state
+- `WeChat formal publish`: supported after credentials and account conditions are validated, but not the default daily automation endpoint
 - `Xiaohongshu / Rednote`: browser-assisted `draft-only`
 
 Current boundary:
@@ -170,6 +180,7 @@ This repository is public and release-tagged, but it should still be treated as 
 What is stable today:
 
 - source-mode separation
+- reader-driven book deconstruction for higher-quality source drafts
 - WeChat article packaging
 - WeChat draft creation
 - WeChat formal publish after account validation

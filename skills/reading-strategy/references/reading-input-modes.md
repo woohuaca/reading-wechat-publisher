@@ -19,6 +19,7 @@ Use this when the user provides only:
 - reconstruct the public framing
 - compare it with adjacent PM, management, or strategy ideas
 - create a useful guide for whether the book is worth reading
+- identify what decision domain the book seems to belong to: strategy, operating model, product, technology, economics, or management
 
 ### What this mode must not do
 
@@ -52,6 +53,7 @@ In that case:
 
 - keep the overall mode as `导读笔记` unless the primary material is substantial
 - add a section such as `我目前能合理确认的范围`
+- add a lightweight `证据分层`
 - keep unsupported claims out of the “facts” lane
 
 ## Output Promise
@@ -65,3 +67,13 @@ The `source_mode` name is not a cosmetic label. It is an honesty contract for:
 
 It does not decide article tone by itself.  
 Tone and framing should be chosen separately via `writing_mode`.
+
+For the current reading program, the likely dominant domains are:
+
+- 商业与创业
+- 企业经营与管理
+- 产品创新与研发
+- 新技术与企业 AI
+- 经济与产业变化
+
+So even in `导读笔记`, prefer asking what decision, mechanism, tradeoff, and operating implication the book is about.

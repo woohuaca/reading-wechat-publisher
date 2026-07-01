@@ -259,10 +259,9 @@ def render_markdown_to_wechat_html(
             continue
 
         if stripped.startswith("```"):
-            fence = stripped
             index += 1
             code_lines: list[str] = []
-            while index < len(lines) and not lines[index].strip().startswith(fence):
+            while index < len(lines) and not lines[index].strip().startswith("```"):
                 code_lines.append(lines[index])
                 index += 1
             if index < len(lines):
