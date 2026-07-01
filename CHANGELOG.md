@@ -27,6 +27,12 @@ Second iteration of `reading-wechat-publisher`, shaped by live publishing runs a
 - backfilled the live `Agentic Sales` rewrite: public WeChat prose must avoid evidence-disclaimer phrasing, over-fragmented one-sentence rhythm, and filler such as `真正的`, while preserving internal evidence lanes
 - documented that an already `draft_ready` article can be manually rewritten and re-pushed to WeChat draft; successful re-push updates the latest `media_id` without changing the success boundary or marking `published`
 
+### Revised 2026-07-01
+
+- added `knowledge-publishing-workflow` as a product-facing Skill for turning books, reports, course notes, transcripts, client insights, and outlines into reviewed publishing packages
+- added a product brief that explains the workflow as a source-to-publish product rather than a single AI writing prompt
+- updated plugin metadata and README examples so external users can discover the product-validation workflow directly
+
 ### Changed
 
 - Guizang-style visual packaging is now the default path for knowledge cards and stronger cover work
@@ -41,6 +47,7 @@ Second iteration of `reading-wechat-publisher`, shaped by live publishing runs a
 - clearer documentation around source modes and writing modes carried through the reading workflow
 - companion iteration notes for the validated daily `06:30` reading-and-publish automation pattern used in the active workspace
 - reader-driven note template fields and a stronger source-draft body structure
+- a `knowledge-publishing-workflow` Skill and product brief for concierge MVP validation
 
 ### Verified
 

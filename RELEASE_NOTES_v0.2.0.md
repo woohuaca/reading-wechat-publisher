@@ -8,6 +8,8 @@
 
 2026-06-24 revision: v0.2.0 now upgrades the source artifact from public-facing guide note to `拆书研究稿`. `source_mode` still marks evidence boundaries, but the content target is a five-block deconstruction of the book as an intellectual product.
 
+2026-07-01 revision: v0.2.0 now adds `knowledge-publishing-workflow`, a product-facing Skill for turning books and broader knowledge source material into reviewed publishing packages.
+
 ## What This Release Covers
 
 - keep source honesty and writing mode choices explicit through the reading workflow
@@ -19,6 +21,7 @@
 - improve WeChat article packaging so longform output reads cleaner on mobile
 - preserve a `draft-first` publishing model where `draft_ready` is treated as the automated success state
 - document the companion daily `06:30` reading-and-publish automation pattern used in the active workspace
+- add a product-facing source-to-publish Skill and product brief for concierge validation with consultants, trainers, coaches, and knowledge creators
 
 ## Key Workflow Changes
 
@@ -28,6 +31,7 @@
 - Humanizer-style editing now removes AI-sounding structure, generic praise, vague authority, mechanical three-part rhythm, filler phrases, and dash-driven emphasis before channel packaging
 - WeChat articles no longer default to repeating the article title inside the body
 - `reading-social-publisher` is positioned more clearly as the cross-channel orchestration layer
+- `knowledge-publishing-workflow` is now the entry point for product validation runs that start from reports, course notes, transcripts, client insights, or outlines rather than only books
 - `draft_ready` means the automated workflow successfully created a WeChat draft with a `media_id`; `published` is reserved for later public-link backfill
 
 ## Verified In Practice

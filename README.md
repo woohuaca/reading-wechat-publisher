@@ -1,6 +1,6 @@
 # Reading Social Publisher
 
-`reading-wechat-publisher` is a Codex plugin for turning books into structured notes, Guizang-style social assets, WeChat Official Account drafts, and Xiaohongshu / Rednote draft packages.
+`reading-wechat-publisher` is a Codex plugin for turning books and knowledge source material into structured notes, Guizang-style social assets, WeChat Official Account drafts, and Xiaohongshu / Rednote draft packages.
 
 [![GitHub release](https://img.shields.io/github/v/release/woohuaca/reading-wechat-publisher)](https://github.com/woohuaca/reading-wechat-publisher/releases)
 [![GitHub repo size](https://img.shields.io/github/repo-size/woohuaca/reading-wechat-publisher)](https://github.com/woohuaca/reading-wechat-publisher)
@@ -9,6 +9,7 @@
 It is designed for a practical publishing workflow:
 
 - analyze a book honestly from the available source material
+- turn broader knowledge material into a reviewed source-to-publish package
 - shape the note into a WeChat-friendly longform article
 - generate stronger covers and cards through Guizang-style visual packaging
 - create a WeChat draft
@@ -24,12 +25,14 @@ It is designed for a practical publishing workflow:
 - WeChat longform defaults now avoid repeating the article title as the first body heading.
 - WeChat formal publish has been validated in a live run when the account has a working `AppID`, `AppSecret`, permissions, and IP whitelist, but daily automation should stop at draft creation by default.
 - the companion workspace flow for a daily `06:30` reading-and-publish run has been documented and exercised.
+- a product-facing `knowledge-publishing-workflow` skill now explains the workflow as a source-to-publish product for consultants, trainers, coaches, and knowledge creators.
 
 ## Who This Is For
 
 This plugin is aimed at people who want a repeatable publishing workflow for:
 
 - book notes and reading commentary
+- source-to-publish packages for reports, course notes, transcripts, client insights, and outlines
 - WeChat Official Account longform
 - Xiaohongshu / Rednote image-post drafts
 - stronger social card packaging through Guizang-style layouts
@@ -41,9 +44,15 @@ It is especially useful when the same source note needs to become both:
 
 ## What This Plugin Does
 
-This repository currently covers four linked jobs:
+This repository currently covers five linked jobs:
 
-1. `reading-strategy`
+1. `knowledge-publishing-workflow`
+   - turn books, reports, course notes, transcripts, client insights, or outlines into a reviewed publishing package
+   - keep product validation and concierge delivery connected to the existing reading and publishing engine
+   - produce structured notes, articles, card plans, publish checklists, and feedback notes when validating demand
+   - explain the product in human terms through [docs/knowledge-publishing-workflow-product-brief.md](docs/knowledge-publishing-workflow-product-brief.md)
+
+2. `reading-strategy`
    - turn a book into a deconstruction research draft
    - support `导读笔记` and `精读笔记`
    - support `结构导读 / 诊断模式 / 战略模式`
@@ -51,23 +60,29 @@ This repository currently covers four linked jobs:
    - require book-as-product deconstruction fields: `old_story`, `book_as_product_value`, `new_view_or_solution`, `validation_and_impact`, and `first_principle`
    - create a Humanizer-polished draft before the draft is used for channel packaging
 
-2. `wechat-article-designer`
+3. `wechat-article-designer`
    - turn a deconstruction draft into a mobile-first WeChat article
    - prefer the Humanizer-polished draft when one exists
    - route higher-quality visual work through `guizang-social-card-skill`
 
-3. `wechat-publisher`
+4. `wechat-publisher`
    - run preflight checks
    - build local previews
    - upload assets and create WeChat drafts
 
-4. `reading-social-publisher`
+5. `reading-social-publisher`
    - orchestrate the full cross-channel workflow
    - keep the angle, assets, and publish boundaries aligned across channels
 
 ## Workflow
 
 ```text
+source material / client insight / course notes
+-> knowledge-publishing-workflow
+-> structured package + article + card plan + publish checklist
+
+or:
+
 book title / notes / highlights
 -> reading-strategy
 -> book deconstruction research draft
@@ -97,8 +112,10 @@ structured note
 ```text
 .codex-plugin/
 assets/
+docs/
 scripts/
 skills/
+  knowledge-publishing-workflow/
   reading-strategy/
   wechat-article-designer/
   wechat-publisher/
@@ -154,6 +171,7 @@ Also supported:
 Example prompts:
 
 - `Use $reading-strategy to analyze this book into a structured note.`
+- `Use $knowledge-publishing-workflow to turn my source material into a reviewed article, card plan, and publishing-ready package.`
 - `Use $wechat-article-designer to turn this note into a WeChat-ready article.`
 - `Use $wechat-publisher to preview and create a WeChat draft.`
 - `Use $reading-social-publisher to turn this book into a WeChat and Xiaohongshu-ready social package.`
@@ -180,6 +198,7 @@ This repository is public and release-tagged, but it should still be treated as 
 What is stable today:
 
 - source-mode separation
+- source-to-publish product framing for external validation runs
 - reader-driven book deconstruction for higher-quality source drafts
 - WeChat article packaging
 - WeChat draft creation

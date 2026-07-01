@@ -1,0 +1,4 @@
+interface:
+  display_name: "Knowledge Publishing Workflow"
+  short_description: "Create publish-ready knowledge content."
+  default_prompt: "Use $knowledge-publishing-workflow to turn my source material into a reviewed article, card plan, and publishing-ready package."
