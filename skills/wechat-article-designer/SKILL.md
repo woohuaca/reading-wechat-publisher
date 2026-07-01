@@ -1,19 +1,24 @@
 ---
 name: wechat-article-designer
-description: Use when the user wants a reading note or long markdown article redesigned into a WeChat Official Account article with mobile-friendly pacing, cover art, knowledge cards, inline illustrations, and publish-ready metadata.
+description: Use when the user wants a book deconstruction draft, reading note, or long markdown article redesigned into a WeChat Official Account article with mobile-friendly pacing, cover art, knowledge cards, inline illustrations, and publish-ready metadata.
 ---
 
 # Wechat Article Designer
 
-Use this skill after the reading note exists. It reshapes the note into a mobile-first WeChat article and leaves a publish-ready markdown file with image references and frontmatter metadata.
+Use this skill after the book deconstruction draft exists. It reshapes the draft into a mobile-first WeChat article and leaves a publish-ready markdown file with image references and frontmatter metadata.
 
 When the user asks for stronger cover design, knowledge-card quality, Swiss/editorial layouts, WeChat cover pairs, or better social readability, route the visual package through `guizang-social-card-skill` at `/Users/woohuaca/.codex/skills/guizang-social-card-skill/SKILL.md`.
 
 Knowledge-card default rule: from now on, treat `guizang-social-card-skill` as the standard path for article knowledge cards. Do not default to ad-hoc local card scripts for normal delivery. Local scripts are fallback-only when Guizang is unavailable, clearly blocked, or the user explicitly asks for a very fast rough draft.
 
+Article-source rule: if a Humanizer-polished deconstruction draft exists, use that polished draft as the source for the WeChat article. Keep the original draft available for comparison, but do not bypass the polish pass in normal publish-ready delivery.
+
 ## Workflow
 
-1. Read the source note completely.
+1. Read the source draft completely.
+   - Prefer `*-打磨版.md` or the path recorded as `polished_note_path`.
+   - If only the original source draft exists, run the Humanizer polish pass first unless the user explicitly asks for a rough draft.
+   - The polish pass uses `/Users/woohuaca/.codex/skills/humanizer/SKILL.md`: remove AI-sounding structure, generic praise, inflated significance, mechanical three-part lists, vague authority, and dash-driven emphasis while preserving evidence boundaries.
 2. Define the article angle.
    - Pick one hook, one promise, and one emotional payoff.
 3. Build a WeChat-friendly structure.
@@ -21,6 +26,8 @@ Knowledge-card default rule: from now on, treat `guizang-social-card-skill` as t
    - 3-5 main sections
    - clean transitions
    - short closing with one memorable line
+   - For book deconstruction articles, preserve the five intellectual functions even when compressing: old story and era problem, core comparison, first-principle mechanism, critique/misuse, current action.
+   - Keep `source_mode` out of public prose. Do not translate `导读笔记` into reader-facing disclaimers such as `这篇文章依据公开资料写成` or `不是逐章精读`.
 4. Design the imagery plan.
    - Cover priority: Amazon listing cover first, then publisher site, then Open Library, then a clearly labeled fallback.
    - Default visual lane: if the user asks for higher design quality or the article is likely to be published, use `guizang-social-card-skill` to produce a coherent WeChat cover package and 1-2 stronger cards.
@@ -30,6 +37,7 @@ Knowledge-card default rule: from now on, treat `guizang-social-card-skill` as t
    - If there are no usable images or screenshots, follow the one-shot intake branch from `guizang-social-card-skill`: ask once whether to use user-supplied images, web-sourced images, or AI-generated images.
 5. Write a new markdown file using the template in [assets/wechat-article-template.md](./assets/wechat-article-template.md).
 6. Run an editorial second pass with [references/wechat-editorial-checklist.md](./references/wechat-editorial-checklist.md).
+   - This second pass is separate from the Humanizer note polish. The Humanizer pass fixes source-note voice and plan quality; the WeChat checklist fixes mobile article pacing, images, and publishing metadata.
 7. Prefer local image paths for the final article.
    - Remote images are acceptable during drafting but should usually be localized before publishing.
 8. Keep all publish metadata in frontmatter so the bundled scripts can use it directly.
@@ -57,7 +65,7 @@ Knowledge-card default rule: from now on, treat `guizang-social-card-skill` as t
 
 - Optimize for phone reading, not desktop width.
 - For WeChat longform, do not repeat the article title as the first body heading unless there is a deliberate design reason.
-- Keep paragraphs short.
+- Keep paragraphs short, but do not turn the body into broken one-sentence fragments. Opening hooks and key judgments can be single-line paragraphs; explanatory paragraphs should usually carry a complete thought in 2-4 sentences.
 - Avoid more than one dense list in a row.
 - Use subheads that carry meaning, not generic labels.
 - Convert abstract ideas into one or two visual anchors.
@@ -67,6 +75,7 @@ Knowledge-card default rule: from now on, treat `guizang-social-card-skill` as t
 - When visual evidence exists, make it part of the page argument; do not treat images as decoration.
 - Favor large, legible display text and clean hierarchy over dense poster copy.
 - If a knowledge card is included, assume it should come from Guizang unless the user says otherwise.
+- Remove low-value AI/editorial filler before publish: `真正的`, `很有启发`, `值得一读`, `从某种意义上`, `这篇不是精读`, and similar self-protective phrasing.
 
 ## Resources
 
