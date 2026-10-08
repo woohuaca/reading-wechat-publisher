@@ -8,6 +8,8 @@ Use this checklist before claiming a package is publish-ready.
 - Do not imply full-book reading when only title/author is available.
 - Do not invent citations, chapters, page numbers, or direct quotes.
 - Separate facts from interpretation.
+- For book articles, faithfully reconstruct the author's question, argument, evidence, emphasis, and qualifications before commentary. Do not use selected fragments to endorse a preselected personal thesis.
+- Personal views respond to specific author claims; distinguish agreement, evidence-based doubts, and open questions from optional applications. Do not fabricate replies from the author or force a product lens.
 
 ## Editorial Quality
 
@@ -20,10 +22,10 @@ Use this checklist before claiming a package is publish-ready.
 
 ## User Voice
 
-- Preserve the user's role and commercial context.
+- Preserve the user's voice, but do not let their role or commercial context replace the book's own subject and argument.
 - Avoid generic AI phrasing.
 - Prefer the user's terms when provided.
-- If the user is a consultant/trainer/coach, connect ideas to client-facing usefulness.
+- Client-facing usefulness is optional when justified by the source, not a requirement for every book. Understanding and dialogue are sufficient outcomes without action advice.
 
 ## Visual Quality
 

@@ -120,7 +120,7 @@ Use this when the book is best shared as a personal, resonant, immediately usabl
 - name the misunderstanding the book loosens first
 - keep only 3 strongest judgments or takeaways
 - make at least 2 lines naturally reusable as social cards
-- end with one small action the reader can try immediately
+- end with a clearer understanding or an open question addressed to the author's argument; add a practical action only when warranted by the source
 
 ### Best-fit domain use
 

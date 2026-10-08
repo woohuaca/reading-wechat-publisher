@@ -2,6 +2,8 @@
 
 Use this file to keep the note aligned with the user's actual reading program.
 
+These domain questions are optional prompts after faithful reconstruction of the author's argument. Skip questions the book does not support. Do not force product or business applications; personal views should respond to the author's claims, not replace them.
+
 The default domains are:
 
 - 商业

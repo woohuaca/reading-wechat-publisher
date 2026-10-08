@@ -41,7 +41,8 @@ Article-source rule: if a Humanizer-polished deconstruction draft exists, use th
 7. Prefer local image paths for the final article.
    - Remote images are acceptable during drafting but should usually be localized before publishing.
 8. Keep all publish metadata in frontmatter so the bundled scripts can use it directly.
-9. Stop for user review before publishing.
+9. Run `reading-automation/quality_gate.py` with the original note, polished note, and Guizang HTML before preview or platform preflight.
+10. Stop for user review before publishing.
 
 ## Output Contract
 
@@ -55,6 +56,17 @@ Article-source rule: if a Humanizer-polished deconstruction draft exists, use th
   - `digest`
   - `cover_image`
   - `content_source_url`
+  - `source_manifest`
+  - `target_reader`
+  - `reading_lens`
+  - `reader_problem`
+  - `reading_promise`
+  - `one_sentence_thesis`
+  - `old_story`
+  - `book_as_product_value`
+  - `new_view_or_solution`
+  - `validation_and_impact`
+  - `first_principle`
   - `show_cover_pic`
   - `need_open_comment`
   - `only_fans_can_comment`
@@ -76,6 +88,9 @@ Article-source rule: if a Humanizer-polished deconstruction draft exists, use th
 - Favor large, legible display text and clean hierarchy over dense poster copy.
 - If a knowledge card is included, assume it should come from Guizang unless the user says otherwise.
 - Remove low-value AI/editorial filler before publish: `真正的`, `很有启发`, `值得一读`, `从某种意义上`, `这篇不是精读`, and similar self-protective phrasing.
+- Do not expose the five research blocks as a fixed five-heading template. Let the book's specific conflict determine section names and pacing.
+- Keep `不是……而是……` to at most three uses in the public article.
+- Default to 2300-3200 Chinese characters. Less than 1800 or more than 3800 blocks the normal automated lane.
 
 ## Resources
 

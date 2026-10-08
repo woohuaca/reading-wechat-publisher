@@ -2,6 +2,17 @@
 
 Run this after the first draft is structurally complete.
 
+## V4 publish gate
+
+- Does the article frontmatter point to a structured `source_manifest`?
+- Does the source manifest include direct book evidence or a publisher excerpt, plus author, peer framework, independent critique, and validation sources?
+- Has `reading-automation/quality_gate.py` passed without `--audit`?
+- Is `不是……而是……` used no more than three times?
+- Is the article between 1800 and 3800 Chinese characters, with 2300-3200 as the default target?
+- Are there no runs of three or more short one-line paragraphs?
+- Did the Guizang validator pass, with every 3:4 card at or above 75% density?
+- Do the section headings and visual recipes differ meaningfully from the recent five articles?
+
 ## Source polish
 
 - Was the WeChat article generated from the Humanizer-polished note when one exists?

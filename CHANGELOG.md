@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.0 - 2026-10-08
+
+- Prioritize faithful reconstruction of the author's argument over a predetermined reader lens or personal thesis.
+- Require personal commentary to address specific author claims; make practical applications optional across the reading Skill, template, domain prompts, and writing modes.
+- Add source-manifest, direct-evidence, and companion V4 quality-gate requirements to the orchestration and article-design guidance.
+- Require an evidence-located manual fidelity review; automated PASS does not certify fidelity.
+- Document biweekly candidate selection: 18 candidates, 14 priority and 4 reserve, separate discovery/verification/challenge, source readiness, deduplication, and user-confirmed queue entry.
+- Preserve the daily draft-only completion boundary. This release does not upload private booklists, credentials, generated articles, or automation identifiers.
+- This is a Skill/documentation release. Local rendering and existing-draft-update script changes are not included. Companion workflow scripts remain external dependencies.
+
 ## v0.2.0 - 2026-05-30
 
 Second iteration of `reading-wechat-publisher`, shaped by live publishing runs and workflow hardening.

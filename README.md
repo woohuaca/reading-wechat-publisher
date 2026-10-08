@@ -15,7 +15,16 @@ It is designed for a practical publishing workflow:
 - create a WeChat draft
 - prepare a Xiaohongshu / Rednote draft package with browser-assisted follow-through
 
-## What's New In v0.2.0
+## What's New In v0.3.0
+
+- Faithfully reconstruct the author's question, reasoning, evidence, and qualifications before commentary. Reader interests must not force a product or management interpretation.
+- Personal views engage specific author claims. Applications and action lists are optional; understanding and open questions are valid outcomes.
+- Require direct book evidence and a source manifest before production, with a recorded manual fidelity review in addition to automated checks.
+- Separate candidate discovery, verification, and challenge. The companion biweekly process targets 18 candidates (14 priority and 4 reserve), with user confirmation before queue insertion.
+- See [release notes](RELEASE_NOTES_v0.3.0.md) and the [candidate-selection reference](docs/biweekly-candidate-selection.md).
+- The daily controller, booklist, and V4 quality gate remain workspace companions, not bundled executable features. Missing companion checks block the automated production lane; do not bypass them.
+
+## Previous Changes In v0.2.0
 
 - 2026-06-24 revision: the first source artifact is now treated as a `拆书研究稿`, not a public-facing guide note. `source_mode` still preserves evidence boundaries, but the content target is deeper book deconstruction.
 - Source drafts now use a reader-driven contract: one primary reader, one reading lens, one reader problem, one promise, and one thesis before drafting.

@@ -22,6 +22,8 @@ This skill does not replace the existing specialist skills. It decides which lan
 1. Establish the source lane.
    - If the user only provides a title and author, keep `source_mode: 导读笔记` as the evidence boundary, but still write the artifact as a `拆书研究稿`, not as a public-facing book guide.
    - If the user provides the book file, highlights, notes, or transcript, treat it as `精读笔记`.
+   - Build a structured source manifest before drafting. A publishable package needs a direct book source or publisher excerpt, an author source, a peer framework, an independent critique, and validation evidence.
+   - If no direct book evidence can be obtained, stop the publishing lane and report the evidence gap instead of composing a complete deconstruction from marketing pages alone.
    - Use `$reading-strategy` to create or update the structured deconstruction draft.
 
 2. Run the Humanizer polish pass.
@@ -45,11 +47,16 @@ This skill does not replace the existing specialist skills. It decides which lan
    - Keep all generated assets local.
    - Default rule: if a longform article includes knowledge cards, assume Guizang is the primary generation path, not an optional enhancement.
 
-5. Prepare review artifacts before any publish action.
+5. Run the V4 content quality gate.
+   - Run `reading-automation/quality_gate.py` with the article, original note, polished note, and Guizang `index.html`.
+   - Treat content blockers, visual validator failures, and any 3:4 density result below 75% as publish blockers.
+   - Do not use `--audit` in the production lane.
+
+6. Prepare review artifacts before any publish action.
    - For WeChat: produce the publish-ready markdown plus local preview.
    - For Xiaohongshu: produce the image folder, a title, a caption, and suggested hashtags.
 
-6. Publish by the safest lane.
+7. Publish by the safest lane.
    - `WeChat`: use `$wechat-publisher` and default to `draft-only`.
    - `Xiaohongshu / Rednote`: default to `draft-only` in the browser.
 
@@ -65,7 +72,7 @@ This skill does not replace the existing specialist skills. It decides which lan
 ## WeChat Rules
 
 - Keep WeChat as a separate, explicit confirmation step.
-- Run preview and preflight first.
+- Run the V4 content quality gate first, then preview and platform preflight.
 - Draft creation is the normal finish state.
 - Formal publish should remain opt-in and capability-gated.
 
@@ -74,9 +81,11 @@ This skill does not replace the existing specialist skills. It decides which lan
 When this skill is used successfully, leave behind:
 
 - One structured source deconstruction draft
+- One structured source manifest with claim-level support notes
 - One Humanizer-polished draft when channel packaging is generated from a source draft
 - One WeChat-ready markdown article when WeChat is in scope
 - One coherent local visual package
+- One passing V4 quality-gate result before platform preflight
 - One Xiaohongshu-ready title/caption package when Rednote is in scope
 - Draft identifiers or platform status notes when a draft is created
 
